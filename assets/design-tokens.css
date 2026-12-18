@@ -1,0 +1,118 @@
+/* ==========================================================================
+   Vernier Baseline Design Tokens
+   Framework-agnostic CSS custom properties for spacing, typography, radii,
+   elevation, z-index, motion, and semantic light/dark surfaces.
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --vn-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --vn-font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --vn-text-xs: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+  --vn-text-sm: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem);
+  --vn-text-base: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+  --vn-text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+  --vn-text-xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --vn-text-2xl: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --vn-text-3xl: clamp(1.875rem, 1.5rem + 1.5vw, 2.75rem);
+
+  --vn-leading-tight: 1.2;
+  --vn-leading-normal: 1.5;
+  --vn-leading-relaxed: 1.65;
+
+  /* Spacing Scale (4px base) */
+  --vn-space-1: 0.25rem;  /* 4px */
+  --vn-space-2: 0.5rem;   /* 8px */
+  --vn-space-3: 0.75rem;  /* 12px */
+  --vn-space-4: 1rem;     /* 16px */
+  --vn-space-5: 1.25rem;  /* 20px */
+  --vn-space-6: 1.5rem;   /* 24px */
+  --vn-space-8: 2rem;     /* 32px */
+  --vn-space-10: 2.5rem;  /* 40px */
+  --vn-space-12: 3rem;    /* 48px */
+  --vn-space-16: 4rem;    /* 64px */
+
+  /* Radii */
+  --vn-radius-xs: 0.25rem;
+  --vn-radius-sm: 0.375rem;
+  --vn-radius-md: 0.5rem;
+  --vn-radius-lg: 0.75rem;
+  --vn-radius-xl: 1rem;
+  --vn-radius-full: 9999px;
+
+  /* Z-Index Scale */
+  --vn-z-base: 0;
+  --vn-z-sticky: 20;
+  --vn-z-dropdown: 30;
+  --vn-z-drawer: 40;
+  --vn-z-modal: 50;
+  --vn-z-popover: 60;
+  --vn-z-toast: 70;
+
+  /* Motion */
+  --vn-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --vn-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --vn-duration-fast: 120ms;
+  --vn-duration-base: 200ms;
+  --vn-duration-slow: 320ms;
+
+  /* Semantic Light Palette */
+  --vn-bg-canvas: #ffffff;
+  --vn-bg-subtle: #f8fafc;
+  --vn-bg-surface: #ffffff;
+  --vn-bg-muted: #f1f5f9;
+
+  --vn-text-primary: #0f172a;
+  --vn-text-secondary: #475569;
+  --vn-text-muted: #64748b;
+  --vn-text-inverse: #ffffff;
+
+  --vn-border-default: #e2e8f0;
+  --vn-border-strong: #cbd5e1;
+
+  --vn-accent: #2563eb;
+  --vn-accent-hover: #1d4ed8;
+  --vn-accent-subtle: #eff6ff;
+
+  --vn-success: #16a34a;
+  --vn-warning: #d97706;
+  --vn-danger: #dc2626;
+
+  /* Elevation */
+  --vn-shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.05);
+  --vn-shadow-md: 0 4px 12px -2px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.04);
+  --vn-shadow-lg: 0 16px 32px -8px rgb(15 23 42 / 0.14), 0 4px 8px -4px rgb(15 23 42 / 0.06);
+}
+
+[data-theme="dark"],
+.dark {
+  --vn-bg-canvas: #09090b;
+  --vn-bg-subtle: #111114;
+  --vn-bg-surface: #18181b;
+  --vn-bg-muted: #27272a;
+
+  --vn-text-primary: #fafafa;
+  --vn-text-secondary: #a1a1aa;
+  --vn-text-muted: #71717a;
+  --vn-text-inverse: #09090b;
+
+  --vn-border-default: #27272a;
+  --vn-border-strong: #3f3f46;
+
+  --vn-accent: #3b82f6;
+  --vn-accent-hover: #60a5fa;
+  --vn-accent-subtle: rgb(59 130 246 / 0.15);
+
+  --vn-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --vn-shadow-md: 0 4px 12px -2px rgb(0 0 0 / 0.5);
+  --vn-shadow-lg: 0 16px 32px -8px rgb(0 0 0 / 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --vn-duration-fast: 0ms;
+    --vn-duration-base: 0ms;
+    --vn-duration-slow: 0ms;
+  }
+}

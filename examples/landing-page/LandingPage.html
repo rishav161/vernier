@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vernier Example — Responsive Editorial & Bento Landing Page</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-ink: #ffffff;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+    .skip-link {
+      position: absolute; left: -9999px; top: 8px; z-index: 50;
+      background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 6px;
+    }
+    .skip-link:focus { left: 16px; }
+    .container { width: min(1120px, 100% - 32px); margin-inline: auto; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 60px; gap: 16px;
+    }
+    .brand { font-weight: 700; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); }
+    .nav-links { display: none; gap: 24px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.9375rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 0 18px; border-radius: 8px;
+      font-weight: 600; font-size: 0.9375rem; text-decoration: none; cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border); }
+    .menu-btn {
+      min-width: 44px; min-height: 44px; background: transparent;
+      border: 1px solid var(--border); border-radius: 8px; font-size: 1.125rem; cursor: pointer;
+    }
+    .hero { padding: clamp(48px, 8vw, 96px) 0 48px; }
+    .hero h1 {
+      font-size: clamp(2rem, 1.3rem + 2.8vw, 3.5rem);
+      line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 16px; max-width: 18ch;
+    }
+    .hero p { color: var(--muted); font-size: clamp(1rem, 0.95rem + 0.3vw, 1.2rem); max-width: 56ch; margin: 0 0 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .bento {
+      display: grid; gap: 16px; padding: 24px 0 64px;
+      grid-template-columns: 1fr;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+    }
+    .card h2 { font-size: 1.125rem; margin: 0 0 8px; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.9375rem; }
+    .mobile-drawer {
+      display: none; position: fixed; inset: 0; z-index: 40;
+      background: rgba(15, 23, 42, 0.45);
+    }
+    .mobile-drawer[data-open="true"] { display: block; }
+    .drawer-panel {
+      width: min(300px, 85vw); height: 100dvh; background: var(--bg);
+      padding: 20px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .drawer-panel a {
+      display: flex; align-items: center; min-height: 44px;
+      text-decoration: none; color: var(--ink); font-weight: 500;
+    }
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+      .menu-btn { display: none; }
+      .bento { grid-template-columns: repeat(2, 1fr); }
+      .card-wide { grid-column: span 2; }
+    }
+    @media (min-width: 1024px) {
+      .bento { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container nav-bar">
+      <a class="brand" href="#">Vernier Studio</a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <a class="btn btn-primary" href="#pricing">Get Started</a>
+        <button class="menu-btn" type="button" id="openMenu" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="drawer" data-open="false" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div class="drawer-panel">
+      <button class="menu-btn" type="button" id="closeMenu" aria-label="Close menu" style="align-self:flex-end;">×</button>
+      <a href="#features" class="drawer-link">Features</a>
+      <a href="#architecture" class="drawer-link">Architecture</a>
+      <a href="#pricing" class="drawer-link">Pricing</a>
+    </div>
+  </div>
+
+  <main id="main-content" class="container">
+    <section class="hero">
+      <h1>Interfaces engineered with precision.</h1>
+      <p>Responsive by default, accessible by design, and adapted to your existing frontend stack without unnecessary dependencies.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#features">Explore Patterns</a>
+        <a class="btn btn-secondary" href="#architecture">Read Guide</a>
+      </div>
+    </section>
+
+    <section id="features" class="bento" aria-label="Capabilities">
+      <article class="card card-wide">
+        <h2>Adaptive Layouts</h2>
+        <p>Tables, navigation, and dialogs transform intentionally from 1280px desktops down to 375px mobile screens.</p>
+      </article>
+      <article class="card">
+        <h2>Keyboard & ARIA</h2>
+        <p>Roving focus, focus traps, and live status announcements built in.</p>
+      </article>
+      <article class="card">
+        <h2>Design Tokens</h2>
+        <p>Consistent spacing, tabular numerals, and verified light/dark contrast.</p>
+      </article>
+      <article class="card">
+        <h2>Live Browser QA</h2>
+        <p>Verified in real desktop and mobile viewports before completion.</p>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const drawer = document.getElementById("drawer");
+    const openBtn = document.getElementById("openMenu");
+    const closeBtn = document.getElementById("closeMenu");
+    const setOpen = (open) => {
+      drawer.dataset.open = String(open);
+      openBtn.setAttribute("aria-expanded", String(open));
+      if (open) closeBtn.focus(); else openBtn.focus();
+    };
+    openBtn.addEventListener("click", () => setOpen(true));
+    closeBtn.addEventListener("click", () => setOpen(false));
+    drawer.addEventListener("click", (e) => { if (e.target === drawer) setOpen(false); });
+    document.querySelectorAll(".drawer-link").forEach((el) => el.addEventListener("click", () => setOpen(false)));
+    window.addEventListener("keydown", (e) => {
+      if (drawer.dataset.open !== "true") return;
+      if (e.key === "Escape") { setOpen(false); return; }
+      if (e.key === "Tab") {
+        const focusables = drawer.querySelectorAll("button, a[href]");
+        const first = focusables[0], last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  </script>
+</body>
+</html>

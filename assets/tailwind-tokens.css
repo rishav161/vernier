@@ -1,0 +1,34 @@
+/* ==========================================================================
+   Vernier Tailwind CSS v4 @theme Bridge
+   Import after @import "tailwindcss"; and design-tokens.css
+   ========================================================================== */
+
+@theme {
+  --font-sans: var(--vn-font-sans);
+  --font-mono: var(--vn-font-mono);
+
+  --color-canvas: var(--vn-bg-canvas);
+  --color-surface: var(--vn-bg-surface);
+  --color-subtle: var(--vn-bg-subtle);
+  --color-muted: var(--vn-bg-muted);
+
+  --color-ink: var(--vn-text-primary);
+  --color-ink-secondary: var(--vn-text-secondary);
+  --color-ink-muted: var(--vn-text-muted);
+
+  --color-border: var(--vn-border-default);
+  --color-border-strong: var(--vn-border-strong);
+
+  --color-accent: var(--vn-accent);
+  --color-accent-hover: var(--vn-accent-hover);
+  --color-accent-subtle: var(--vn-accent-subtle);
+
+  --color-success: var(--vn-success);
+  --color-warning: var(--vn-warning);
+  --color-danger: var(--vn-danger);
+
+  --radius-sm: var(--vn-radius-sm);
+  --radius-md: var(--vn-radius-md);
+  --radius-lg: var(--vn-radius-lg);
+  --radius-xl: var(--vn-radius-xl);
+}
