@@ -8,11 +8,16 @@ Unlike generic prompt snippets, Vernier uses **progressive disclosure** (`SKILL.
 
 ## Key Capabilities
 
+- **Four Explicit Operating Modes**:
+  - **Mode A — Landing Page Mode**: Marketing sites, SaaS landing pages, startup/product launches, portfolios, and pricing pages (with dedicated [landing-pages.md](references/landing-pages.md) and 4 distinct [landing-page examples](examples/landing-pages/)).
+  - **Mode B — Application UI Mode**: Dashboards, admin panels, CRMs, ERPs, and internal tools focused on data density, tables, forms, and workflows—without marketing fluff.
+  - **Mode C — Targeted Enhancement Mode**: Scoped inspection and enhancement of a single page, component, or module (`Visual Polish`, `Premium Redesign`, or `Complete Redesign`) while preserving business logic and unrelated UI.
+  - **Mode D — Full Application Transformation Mode**: End-to-end UI/UX/accessibility audit and phased modernization plan across an entire app.
 - **12 Visual Design Styles**: Modern SaaS, Minimalist, Premium Enterprise, Glassmorphism, Neumorphism, Bento Grid, Editorial, Brutalist, Apple-inspired, Dark Mode, Material-inspired, and Creative/Experimental—selected by domain, never forced.
 - **19 Component Implementation Guides**: Tables, carousels, cards, forms, multi-selects, date pickers, charts, modals, drawers, tabs, navigation, tooltips, calendars, Kanban boards, toasts, skeletons/empty states, file uploads, command palettes, and pagination/filtering.
 - **Mandatory Responsive Engineering**: Mobile-first breakpoints, `clamp()` fluid typography, adaptive tables, `44x44px` touch targets, and zero horizontal overflow.
 - **Framework-Aware**: Detects and respects React, Next.js, TypeScript, Vue, Angular, Tailwind CSS, CSS Modules, Vanilla CSS, shadcn/ui, Radix UI, MUI, Ant Design, Lucide, Recharts, Chart.js, Embla Carousel, and Framer Motion / Motion.
-- **10-Step Visual QA Workflow**: Inspect -> plan -> build -> run -> browser-inspect across mobile (`375px`), tablet (`768px`), and desktop (`1280px+`) -> fix -> re-verify.
+- **Visual QA Workflow**: Inspect -> plan -> build -> run -> browser-inspect across mobile (`375px`), tablet (`768px`), and desktop (`1280px+`) -> fix -> re-verify.
 
 ---
 
@@ -95,7 +100,18 @@ Example for Claude Code on Windows PowerShell:
 Once installed, Vernier works in two ways:
 
 1. **Explicit invocation**: Type `/vernier` followed by your UI request (in agents that support slash-command skill triggers).
-2. **Automatic activation**: Ask your agent to build or review a UI (e.g., *"Build a responsive analytics dashboard with a filterable orders table"*). The agent reads `SKILL.md`'s frontmatter description and activates Vernier automatically.
+2. **Automatic activation**: Ask your agent to build or review a UI. The agent reads `SKILL.md`'s frontmatter description and selects the right mode automatically.
+
+### Examples by Operating Mode
+
+- **Mode A (Landing Page)**:
+  `/vernier Build a SaaS landing page for an AI billing platform with an interactive workflow showcase and monthly/annual pricing.`
+- **Mode B (Application UI)**:
+  `/vernier Build a responsive CRM orders dashboard with a collapsible sidebar, KPI cards, and filterable data table.`
+- **Mode C (Targeted Enhancement)**:
+  `/vernier Upgrade only the CheckoutForm component with better spacing, inline validation, and mobile keyboard types without changing the API logic.`
+- **Mode D (Full Application Transformation)**:
+  `/vernier Audit the entire admin app for design inconsistencies, responsiveness, and accessibility, then propose a phased transformation plan.`
 
 ---
 

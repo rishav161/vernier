@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Atelier Kova — Independent digital product & brand design studio." />
+  <title>Atelier Kova — Creative Agency & Portfolio</title>
+  <style>
+    :root { --bg: #faf9f6; --ink: #141413; --muted: #575652; --border: #d6d3cb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Inter", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+    .container { width: min(1160px, 100% - 32px); margin-inline: auto; }
+    header { border-bottom: 2px solid var(--ink); padding: 18px 0; display: flex; justify-content: space-between; align-items: center; }
+    .hero { padding: clamp(48px, 8vw, 96px) 0 40px; border-bottom: 1px solid var(--border); }
+    .hero h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: clamp(2.4rem, 1.5rem + 3.6vw, 4.75rem); line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 20px; max-width: 14ch; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 24px 0; }
+    .filter-btn { min-height: 40px; padding: 0 14px; border: 1px solid var(--ink); background: transparent; font-weight: 600; cursor: pointer; }
+    .filter-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+    .work-grid { display: grid; gap: 24px; grid-template-columns: 1fr; padding-bottom: 64px; }
+    .case { border: 1px solid var(--border); padding: 20px; display: flex; flex-direction: column; gap: 10px; background: #ffffff; }
+    .meta { font-family: ui-monospace, monospace; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; }
+    @media (min-width: 768px) { .work-grid { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <strong>ATELIER KOVA</strong>
+      <a href="#inquiry" style="color:var(--ink); font-weight:600;">Start a project →</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>We craft sharp digital products for ambitious founders.</h1>
+        <p style="max-width:50ch; color:var(--muted); margin:0;">Brand systems, editorial web experiences, and design-engineered interfaces from Zurich &amp; Toronto.</p>
+      </section>
+
+      <section aria-label="Selected work">
+        <div class="filters" role="group" aria-label="Filter projects by discipline">
+          <button class="filter-btn" type="button" aria-pressed="true" data-cat="all">All (4)</button>
+          <button class="filter-btn" type="button" aria-pressed="false" data-cat="product">Product</button>
+          <button class="filter-btn" type="button" aria-pressed="false" data-cat="brand">Brand</button>
+        </div>
+        <div class="work-grid" id="work-grid">
+          <article class="case" data-cat="product"><span class="meta">2026 · Product</span><h2 style="margin:0;">Solstice Audio DAW</h2><p style="margin:0; color:var(--muted);">Browser-native spatial mixer &amp; design system.</p></article>
+          <article class="case" data-cat="brand"><span class="meta">2026 · Brand</span><h2 style="margin:0;">Vespera Climate</h2><p style="margin:0; color:var(--muted);">Editorial identity &amp; annual impact report.</p></article>
+          <article class="case" data-cat="product"><span class="meta">2025 · Product</span><h2 style="margin:0;">Meridian Freight</h2><p style="margin:0; color:var(--muted);">Real-time dispatch console for 400+ carriers.</p></article>
+          <article class="case" data-cat="brand"><span class="meta">2025 · Brand</span><h2 style="margin:0;">Monolith Press</h2><p style="margin:0; color:var(--muted);">Typography-first publishing house storefront.</p></article>
+        </div>
+      </section>
+
+      <section id="inquiry" style="border-top:2px solid var(--ink); padding:40px 0 64px;">
+        <h2 style="margin:0 0 8px;">New project inquiry</h2>
+        <p style="margin:0; color:var(--muted);">Booking Q1 2027 engagements — hello@atelierkova.example</p>
+      </section>
+    </main>
+  </div>
+  <script>
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cat = btn.dataset.cat;
+        document.querySelectorAll(".filter-btn").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        document.querySelectorAll(".case").forEach((card) => {
+          card.style.display = cat === "all" || card.dataset.cat === cat ? "flex" : "none";
+        });
+      });
+    });
+  </script>
+</body>
+</html>

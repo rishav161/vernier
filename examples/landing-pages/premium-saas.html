@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="PulseFlow — Automated revenue operations and billing intelligence for modern SaaS teams." />
+  <title>PulseFlow — Premium SaaS Landing Page</title>
+  <style>
+    :root {
+      --bg: #ffffff; --surface: #f8fafc; --ink: #0f172a; --muted: #475569;
+      --border: #e2e8f0; --accent: #2563eb; --accent-ink: #ffffff; --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.55; }
+    .skip-link { position: absolute; left: -9999px; top: 8px; z-index: 60; background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 6px; }
+    .skip-link:focus { left: 16px; }
+    .container { width: min(1140px, 100% - 32px); margin-inline: auto; }
+    header { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 16px; }
+    .brand { font-weight: 700; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); }
+    .nav-links { display: none; gap: 24px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.9375rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--ink); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 8px; font-weight: 600; font-size: 0.9375rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border); }
+    .menu-btn { min-width: 44px; min-height: 44px; background: transparent; border: 1px solid var(--border); border-radius: 8px; font-size: 1.125rem; cursor: pointer; }
+    .hero { padding: clamp(40px, 7vw, 88px) 0; display: grid; gap: 36px; align-items: center; }
+    .hero h1 { font-size: clamp(2.1rem, 1.4rem + 2.8vw, 3.5rem); line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 16px; max-width: 15ch; }
+    .hero p { color: var(--muted); font-size: 1.0625rem; max-width: 48ch; margin: 0 0 24px; }
+    .preview-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    .tab-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .tab-btn { min-height: 36px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); font-weight: 500; cursor: pointer; white-space: nowrap; }
+    .tab-btn[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .logos { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; padding: 28px 0; border-block: 1px solid var(--border); color: var(--muted); font-weight: 600; font-size: 0.9375rem; opacity: 0.8; }
+    .section { padding: clamp(48px, 7vw, 84px) 0; }
+    .pricing-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+    .toggle-group { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; padding: 3px; background: var(--surface); }
+    .toggle-group button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 6px; background: transparent; font-weight: 600; cursor: pointer; }
+    .toggle-group button[aria-pressed="true"] { background: var(--bg); box-shadow: 0 1px 2px rgba(15,23,42,0.08); }
+    .pricing-grid { display: grid; gap: 20px; grid-template-columns: 1fr; }
+    .tier { border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; background: var(--bg); display: flex; flex-direction: column; gap: 14px; }
+    .tier.featured { border: 2px solid var(--accent); background: var(--surface); }
+    .price { font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .drawer { display: none; position: fixed; inset: 0; z-index: 50; background: rgba(15,23,42,0.45); }
+    .drawer[data-open="true"] { display: block; }
+    .drawer-panel { width: min(300px, 85vw); height: 100dvh; background: var(--bg); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .drawer-panel a { min-height: 44px; display: flex; align-items: center; text-decoration: none; color: var(--ink); font-weight: 500; }
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+      .menu-btn { display: none; }
+      .pricing-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (min-width: 960px) {
+      .hero { grid-template-columns: 1.05fr 0.95fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">PulseFlow</a>
+      <ul class="nav-links">
+        <li><a href="#workflow">Workflow</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div style="display:flex; gap:8px;">
+        <a class="btn btn-primary" href="#contact">Book Demo</a>
+        <button class="menu-btn" id="openMenu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer" data-open="false" role="dialog" aria-modal="true" aria-label="Navigation">
+    <div class="drawer-panel">
+      <button class="menu-btn" id="closeMenu" type="button" aria-label="Close menu" style="align-self:flex-end;">×</button>
+      <a href="#workflow" class="d-link">Workflow</a>
+      <a href="#pricing" class="d-link">Pricing</a>
+      <a href="#contact" class="d-link">Contact</a>
+    </div>
+  </div>
+
+  <main id="main" class="container">
+    <section class="hero">
+      <div>
+        <h1>Stop leaking revenue between billing and CRM.</h1>
+        <p>PulseFlow reconciles usage metering, failed renewals, and enterprise invoicing in real time—without spreadsheet glue.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:12px;">
+          <a class="btn btn-primary" href="#pricing">Start 14-day trial</a>
+          <a class="btn btn-secondary" href="#workflow">Explore workflow</a>
+        </div>
+      </div>
+      <div id="workflow" class="preview-card">
+        <div class="tab-row" role="tablist" aria-label="Workflow preview">
+          <button class="tab-btn" role="tab" aria-selected="true" data-panel="sync">1. Meter Sync</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-panel="dunning">2. Smart Dunning</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-panel="audit">3. Audit Trail</button>
+        </div>
+        <div id="tab-output" role="tabpanel" style="padding-top:16px;">
+          <strong>Real-time usage ingestion</strong>
+          <p style="color:var(--muted); margin:6px 0 0;">Ingest 50k+ events/sec with idempotent Stripe &amp; NetSuite sync.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="logos" aria-label="Trusted companies">
+      <span>NORTHSTAR</span><span>VERGE OPS</span><span>KINETIC LABS</span><span>ARCLIGHT</span><span>MONOGRAM</span>
+    </div>
+
+    <section id="pricing" class="section" aria-labelledby="pricing-heading">
+      <div class="pricing-head">
+        <div>
+          <h2 id="pricing-heading" style="margin:0 0 6px;">Transparent pricing</h2>
+          <p style="margin:0; color:var(--muted);">Switch billing cadence anytime.</p>
+        </div>
+        <div class="toggle-group" role="group" aria-label="Billing interval">
+          <button type="button" id="bill-mo" aria-pressed="true">Monthly</button>
+          <button type="button" id="bill-yr" aria-pressed="false">Annual (Save 20%)</button>
+        </div>
+      </div>
+      <div class="pricing-grid">
+        <article class="tier">
+          <h3 style="margin:0;">Starter</h3>
+          <div class="price" data-mo="$49" data-yr="$39">$49<span style="font-size:0.875rem; font-weight:500; color:var(--muted);">/mo</span></div>
+          <p style="margin:0; color:var(--muted);">Up to $50k tracked MRR and 3 team seats.</p>
+          <a class="btn btn-secondary" href="#contact" style="margin-top:auto;">Choose Starter</a>
+        </article>
+        <article class="tier featured">
+          <h3 style="margin:0;">Growth</h3>
+          <div class="price" data-mo="$149" data-yr="$119">$149<span style="font-size:0.875rem; font-weight:500; color:var(--muted);">/mo</span></div>
+          <p style="margin:0; color:var(--muted);">Automated dunning, CRM sync, and 15 seats.</p>
+          <a class="btn btn-primary" href="#contact" style="margin-top:auto;">Start Growth Trial</a>
+        </article>
+        <article class="tier">
+          <h3 style="margin:0;">Enterprise</h3>
+          <div class="price" data-mo="$399" data-yr="$319">$399<span style="font-size:0.875rem; font-weight:500; color:var(--muted);">/mo</span></div>
+          <p style="margin:0; color:var(--muted);">Custom ERP connectors, SSO, and SLA.</p>
+          <a class="btn btn-secondary" href="#contact" style="margin-top:auto;">Contact Sales</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section" aria-labelledby="contact-heading" style="border-top:1px solid var(--border);">
+      <h2 id="contact-heading" style="margin:0 0 8px;">Request a live walkthrough</h2>
+      <form id="demo-form" style="display:grid; gap:12px; max-width:440px; margin-top:16px;" novalidate>
+        <div>
+          <label for="work-email" style="display:block; font-size:0.875rem; font-weight:600; margin-bottom:4px;">Work email</label>
+          <input id="work-email" type="email" required placeholder="you@company.com" style="width:100%; min-height:44px; padding:0 12px; border:1px solid var(--border); border-radius:8px; font-size:1rem;" />
+        </div>
+        <button class="btn btn-primary" type="submit">Request Demo</button>
+        <p id="form-msg" aria-live="polite" style="margin:0; font-size:0.875rem; color:var(--muted);"></p>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const panels = {
+      sync: ["Real-time usage ingestion", "Ingest 50k+ events/sec with idempotent Stripe & NetSuite sync."],
+      dunning: ["Recover failed renewals", "Adaptive retry schedules and branded payment update links."],
+      audit: ["SOC-2 ready ledger", "Every invoice mutation logged with actor, timestamp, and diff."]
+    };
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.setAttribute("aria-selected", "false"));
+        btn.setAttribute("aria-selected", "true");
+        const [title, body] = panels[btn.dataset.panel];
+        document.getElementById("tab-output").innerHTML = `<strong>${title}</strong><p style="color:var(--muted); margin:6px 0 0;">${body}</p>`;
+      });
+    });
+    const setBilling = (yearly) => {
+      document.getElementById("bill-mo").setAttribute("aria-pressed", String(!yearly));
+      document.getElementById("bill-yr").setAttribute("aria-pressed", String(yearly));
+      document.querySelectorAll(".price").forEach((el) => {
+        const val = yearly ? el.dataset.yr : el.dataset.mo;
+        el.innerHTML = `${val}<span style="font-size:0.875rem; font-weight:500; color:var(--muted);">/mo</span>`;
+      });
+    };
+    document.getElementById("bill-mo").addEventListener("click", () => setBilling(false));
+    document.getElementById("bill-yr").addEventListener("click", () => setBilling(true));
+    document.getElementById("demo-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("work-email").value.trim();
+      const msg = document.getElementById("form-msg");
+      if (!email.includes("@")) { msg.textContent = "Please enter a valid work email."; return; }
+      msg.textContent = `Demo request received for ${email}.`;
+    });
+    const drawer = document.getElementById("drawer"), openBtn = document.getElementById("openMenu"), closeBtn = document.getElementById("closeMenu");
+    const setOpen = (open) => { drawer.dataset.open = String(open); openBtn.setAttribute("aria-expanded", String(open)); (open ? closeBtn : openBtn).focus(); };
+    openBtn.addEventListener("click", () => setOpen(true));
+    closeBtn.addEventListener("click", () => setOpen(false));
+    document.querySelectorAll(".d-link").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+    window.addEventListener("keydown", (e) => { if (e.key === "Escape" && drawer.dataset.open === "true") setOpen(false); });
+  </script>
+</body>
+</html>
